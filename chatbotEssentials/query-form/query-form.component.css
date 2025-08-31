@@ -1,0 +1,40 @@
+.query-form {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+    margin: auto;
+}
+
+.query-form label {
+    margin-top: 10px;
+    font-weight: bold;
+}
+.red-error{
+    color: var(--red);
+    font-weight: 400;
+}
+.query-form input,
+.query-form select,
+.query-form textarea {
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.query-form button {
+    margin-top: 15px;
+    background-color: #00786c;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.query-form button:disabled {
+    background-color: gray;
+    cursor: not-allowed;
+}

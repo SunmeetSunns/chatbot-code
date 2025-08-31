@@ -1,0 +1,43 @@
+<app-header (toggleNavbar)="toggleNavbar()"></app-header>
+<div class="router-container" [ngClass]="{'pl-0': this.showNavBar === true}">
+  <div class="navigation-bar" *ngIf="checkCurrentScreen()" [ngClass]="{'d-mbl-none': !this.toggleNav}" (mouseenter)="setBackground()" (mouseleave)="removeBackground()" (click)="removeBackground()">
+    <app-navigation-bar></app-navigation-bar>
+  </div>
+  <app-error></app-error>
+  <div class="outlet-container" [ngClass]="{'left-5': this.showNavBar === true, 'error-message-padding': this.isErrorVisible()}">
+    <router-outlet></router-outlet>
+  </div>
+</div>
+
+<ngx-spinner
+  bdColor="rgba(33, 37, 41, 0.99)"
+  template="<img src='./assets/NFTloader.gif' height='70px' />">
+</ngx-spinner>
+<div class="overlay" id="overlay"></div>
+<app-footer></app-footer>
+<div *ngIf="this.authService.getUserRole()==='CLIENT' || !this.authService.checkIfUserIsLoggedIn()">
+  <div class="chatbot-close-div" [ngClass]="{'chatbot-close-div1':!this.showChatbotForSignup}" (click)="showChatbotFormSignup()" *ngIf="this.show_close_div">
+    <img src="./assets/cross-bot.svg" *ngIf="!this.showChatbotForSignup" class="cross-bot">
+    <img src="./assets/cross-bot-pic.svg" *ngIf="this.showChatbotForSignup" class="cross-bot-pic">
+  </div>
+  <div class="alice-bot" *ngIf="!this.showChatbotForSignup">
+    <div class="main-bot" *ngIf="!this.isChatboxOpen">
+  
+      <div class="bot-text">
+        <span class="text1">Hello! How can I Help?</span>
+        <br>
+        <span class="text2">- Your Companion</span>
+      </div>
+      <div class="circle-bot" (click)="openChatBot()">
+        <img src="./assets/bot.svg">
+      </div>
+    </div>
+    <div class="bot">
+      <app-chatbot *ngIf="this.isChatboxOpen" (chatbotClosed)="closeChatbot($event)"class="chatbox-positioning"></app-chatbot>
+      <div *ngIf="this.isChatboxOpen" class="chat-footer" (click)="openChatBot()">
+        <div class="sub-footer">X</div>
+      </div>
+    </div>
+  
+  </div>
+</div>

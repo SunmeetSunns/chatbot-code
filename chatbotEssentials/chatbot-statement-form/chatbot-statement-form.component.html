@@ -1,0 +1,23 @@
+<form [formGroup]="statementForm" class="statement-form">
+  <label>Account Number:<span class="red-error">*</span></label>
+  <select formControlName="account" required>
+    <option *ngFor="let account of this.accountList" [value]="account.account_number">{{ account.account_number }}</option>
+  </select>
+  <div class="red-error" *ngIf="statementForm.get('account')?.invalid && statementForm.get('account')?.touched">
+    Account Number is required.
+  </div>
+
+  <label>Year:<span class="red-error">*</span></label>
+  <input type="number" formControlName="year" required>
+  <div class="red-error" *ngIf="statementForm.get('year')?.invalid && statementForm.get('year')?.touched">
+    Please enter a valid year.
+  </div>
+
+  <label>Month:<span class="red-error">*</span></label>
+  <select formControlName="month" required>
+    <option *ngFor="let month of months" [value]="month">{{ month }}</option>
+  </select>
+
+  <button type="button" [disabled]="statementForm.invalid" (click)="submitForm('view')">View</button>
+  <button type="button" [disabled]="statementForm.invalid" (click)="submitForm('download')">Download</button>
+</form>

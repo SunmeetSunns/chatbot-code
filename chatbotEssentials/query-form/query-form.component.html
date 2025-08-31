@@ -1,0 +1,52 @@
+<form [formGroup]="queryForm" class="query-form">
+
+    <!-- Account -->
+    <label for="account">Account: <span class="red-error">*</span></label>
+    <select id="account" formControlName="account" required>
+        <option value="PS" selected>Please Select</option>
+        <option *ngFor="let account of profileInformation?.my_accounts?.accounts" [value]="account?.account_number">
+            {{ account?.account_number + " " + account?.account_title }}
+        </option>
+    </select>
+    <div class="red-error" *ngIf="queryForm.get('account')?.invalid && queryForm.get('account')?.touched">
+        Account is required.
+    </div>
+
+    <!-- Type of Product -->
+    <label for="typeOfProduct">Type of Product:<span class="red-error">*</span></label>
+    <select id="typeOfProduct" formControlName="typeOfProduct" required>
+        <option value="PS" selected>Please Select</option>
+        <option *ngFor="let product of commonService.getDropDownFromLookup('product_type')" [value]="product?.key">
+            {{ product?.text }}
+        </option>
+    </select>
+    <div class="red-error"*ngIf="queryForm.get('typeOfProduct')?.invalid && queryForm.get('typeOfProduct')?.touched">
+        Type of Product is required.
+    </div>
+
+    <!-- Type of Complaint -->
+    <label for="typeOfComplaint">Type of Complaint:<span class="red-error">*</span></label>
+    <input id="typeOfComplaint" type="text" formControlName="typeOfComplaint" required>
+    <div class="red-error"*ngIf="queryForm.get('typeOfComplaint')?.invalid && queryForm.get('typeOfComplaint')?.touched">
+        Type of Complaint is required.
+    </div>
+
+    <!-- Subject -->
+    <label for="subject">Subject:<span class="red-error">*</span></label>
+    <input id="subject" type="text" formControlName="subject" required>
+    <div class="red-error"*ngIf="queryForm.get('subject')?.invalid && queryForm.get('subject')?.touched">
+        Subject is required.
+    </div>
+
+    <!-- Message -->
+    <label for="message">Specific Issue:<span class="red-error">*</span></label>
+    <textarea id="message" formControlName="message" required></textarea>
+    <div class="red-error" *ngIf="queryForm.get('message')?.invalid && queryForm.get('message')?.touched">
+        Specific Issue is required.
+    </div>
+
+    <!-- Buttons -->
+    <button type="button" [disabled]="queryForm.invalid" (click)="submitForm()">Submit</button>
+    <button type="button" (click)="resetForm()">Reset</button>
+
+</form>

@@ -1,0 +1,27 @@
+<form [formGroup]="loanForm" (ngSubmit)="submitForm()" class="loan-form">
+    <label>Loan Amount:<span class="red-error">*</span></label>
+    <input  formControlName="loanAmount" required>
+    <div  class="red-error" *ngIf="loanForm.get('loanAmount')?.invalid && loanForm.get('loanAmount')?.touched">
+      Loan Amount is required and must be greater than 0.
+    </div>
+  
+    <label>Interest Rate (%):<span class="red-error">*</span></label>
+    <input  formControlName="interestRate" required>
+    <div class="red-error" *ngIf="loanForm.get('interestRate')?.invalid && loanForm.get('interestRate')?.touched">
+      Interest Rate is required and must be a positive number.
+    </div>
+  
+    <label>Tenure (Years):<span class="red-error">*</span></label>
+    <input  formControlName="tenureInYear" required>
+    <div class="red-error" *ngIf="loanForm.get('tenureInYear')?.invalid && loanForm.get('tenureInYear')?.touched">
+      Tenure is required and must be at least 1 year.
+    </div>
+  
+    <label>Loan Currency:<span class="red-error">*</span></label>
+    <select formControlName="loanCurrency" required>
+      <option *ngFor="let currency of currencies" [value]="currency">{{ currency }}</option>
+    </select>
+    
+    <button type="submit" [disabled]="loanForm.invalid" (click)="submitForm()">Submit</button>
+  </form>
+  

@@ -1,0 +1,239 @@
+@import "../variables.css";
+
+.router-container{
+    position: relative;
+    padding-top: 12vh;
+    min-height: 100vh;
+    height: fit-content;
+    background-color: var(--color-background);
+}
+.error-message-padding{
+    padding-top: 9vh !important;
+    padding-left: 70px;
+}
+.navigation-bar {
+    display: inline-block;
+    /* width: 4%; */
+    width: 60px;
+    position: fixed;
+    height: 81vh;
+    top: 19vh;
+    z-index: 10;
+    transition: width 0.5s;
+    -webkit-transition: width 0.5s;
+    text-align: center;
+}
+.navigation-bar:hover {
+    /* width: 12% !important; */
+    width: 215px !important
+}
+.outlet-container {
+    display: inline-block;
+    width: 100%;
+    position: relative;
+    padding-top: 7vh;
+}
+.left-5 {
+    padding-left: 70px;
+}
+/* Fade Effect */
+.overlay {
+    position: fixed;
+    height: 100%;
+    display: none;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #939598;
+    opacity: .5;
+    z-index: 5;
+}
+
+@media only screen and (min-width: 768px) and (max-width: 1024px) {
+    .router-container {
+        padding-top: 19vh;
+    }
+    .navigation-bar {
+        height: 81vh;
+    }
+    .outlet-container {
+        padding-top: 0;
+    }
+}
+/* iphone 6 */
+@media screen and (max-width: 767px) {
+    .outlet-container{
+        padding-top: 6em;
+    }
+    .navigation-bar{
+        height: 85vh;
+        top: 28vw;
+        width: 14em;
+        -webkit-transition: width 0.5s;
+        transition: width 0.5s;
+        z-index: 30;
+    }
+    .navigation-bar:hover {
+        width: 14em !important;
+    }
+    .d-mbl-none{
+        display: none;
+    }
+    .left-5 {
+        padding-left: 0px;
+    }
+}
+/* iphone 5/se */
+@media only screen and (min-width: 300px) and (max-width: 343px) {
+    .navigation-bar{
+        height: 28em;
+        top: 7.6em;
+        width: 11em !important;
+    }
+    .navigation-bar:hover {
+        width: 11em !important;
+    }
+}
+
+@media only screen and (min-width: 423px) and (max-width: 767px) {
+    .navigation-bar{
+        top: 0em;
+    }
+}
+/* iphone 6 plus */
+@media only screen and (min-width: 383px) and (max-width: 422px) {
+    .navigation-bar{
+        height: 40em;
+        width: 14em;
+        -webkit-transition: width 0.5s;
+        transition: width 0.5s;
+        z-index: 30;
+        top: 6.5em;
+    }
+}
+
+.alice-bot{
+    margin-left: auto;
+    position: fixed;
+    z-index: 100000;
+    /* / height: 20em; / */
+    width: 25em;
+    bottom: 0.2em;
+    right: 1em;
+    display: flex;
+    justify-content: flex-end;
+}
+.circle-bot {
+    margin-left: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 5em;
+    width: 5em;
+    border-radius: 10em;
+    background-color: #319EE2;
+    cursor: pointer;
+    transition: background 0.3s ease-in-out;
+}
+
+.circle-bot:hover {
+    background-image: linear-gradient(to top right, #0e7fc6, #66bdf5);
+}
+
+.main-bot{
+    display: flex;
+    flex-direction: row;
+    width: 20em;
+}
+.circle-bot>img {
+    align-self: center;
+    height: 3em;
+    width: 3em;
+}
+
+.bot-text {
+    background-color: white;
+    padding: 0.2em 0.5em;
+    width: fit-content;
+    height: fit-content;
+    margin-top: 4em;
+    margin-bottom: 1em;
+    margin-left: 3.5em;
+    border-left: 2em;
+    border-bottom-right-radius: 2em;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, .2), 0 3px 30px rgba(0, 0, 0, .5);
+
+}
+
+
+.text1 {
+    color: red;
+    text-wrap: nowrap;
+
+}
+
+.text2 {
+    color: #7993A8;
+    text-wrap: nowrap;
+    font-size: 0.9rem;
+}
+.chatbox-positioning{
+    margin-left: auto;
+}
+.chat-footer{
+    display: flex;
+    justify-content: flex-end;
+    width: 20em;
+    margin-bottom: 3em;
+  /* position: absolute;
+  bottom: ; */
+  }
+  .sub-footer {
+    color: white;
+    font-size: 2em;
+    width: 2em;
+    height: 1.5em;
+    cursor: pointer;
+    background-color: #319EE2;
+    border-bottom-right-radius: 2em;
+    border-bottom-left-radius: 2em;
+    margin-right: 0.3em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.3s ease-in-out;
+}
+
+.sub-footer:hover {
+    background-image: linear-gradient(to top right, #0e7fc6, #66bdf5);
+}
+.chatbot-close-div{
+    margin-left: auto;
+    position: fixed;
+    width: 3em;
+    height: 3em;
+    bottom: 7.2em;
+    right: 0.5em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: white;
+    z-index: 500000;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 1.5px solid #0e7fc6;
+}
+
+.cross-bot-pic{
+    height: 2em;
+    width: 2em;
+}
+.cross-bot{
+height: 1em;
+width: 1em;
+}
+.chatbot-close-div1{
+    width: 2em;
+    height: 2em;
+}

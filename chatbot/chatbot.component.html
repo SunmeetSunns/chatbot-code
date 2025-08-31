@@ -1,0 +1,70 @@
+<div class="chat-container">
+  <div class="chat-header">
+    <span>NFT Assistant</span>
+    <div>
+      <img src="./assets/dropdown.svg" class="dropdown-head" (click)="toggleDropdown()">
+    </div>
+  </div>
+
+  <div class="dropdown" *ngIf="dropdownOpen && !userLoggedIn">
+    <span (click)="selectDropdownOption('About Us')">About Us</span>
+    <span (click)="selectDropdownOption('Account Setup')">Account Setup</span>
+    <span (click)="selectDropdownOption('Verification')">Account Verification</span>
+    <span (click)="selectDropdownOption('Reset Password')">Reset Password</span>
+  </div>
+
+  <div class="dropdown" *ngIf="dropdownOpen && userLoggedIn">
+    <span (click)="selectDropdownOption('My Accounts')">My Accounts</span>
+    <span (click)="selectDropdownOption('My Profile')">My Profile</span>
+    <span (click)="selectDropdownOption('Statements')">Statements</span>
+    <span (click)="selectDropdownOption('View Transactions')">View Transactions</span>
+    <span (click)="selectDropdownOption('Products')">Products</span>
+    <span (click)="selectDropdownOption('Query')">Raise Query</span>
+  </div>
+
+  <div class="chat-messages" #chatMessages>
+    <div *ngFor="let message of messages" class="message"
+      [ngClass]="{'user': message.sender === 'user', 'bot': message.sender === 'bot'}"
+      [innerHTML]="formatMessage(message.text)">
+    </div>
+    <div *ngIf="showForm" class="message user">
+      <app-chatbot-loan-form *ngIf="this.loanCalculation"(formSubmitted)="handleFormSubmission($event)"></app-chatbot-loan-form>
+      <app-chatbot-statement-form *ngIf="this.statementForm" (formSubmitted)="handleFormSubmission($event)"></app-chatbot-statement-form>
+      <app-query-form *ngIf="this.queryForm" (formSubmitted)="handleFormSubmission($event)" (querySubmitted)="handleQueryResponse($event)"></app-query-form>
+      <app-place-margin-form *ngIf="this.marginForm" (formSubmitted)="handleFormSubmission($event)"></app-place-margin-form>
+     </div>
+
+    <!-- <div *ngIf="showForm" class="message user">
+       <app-chatbot-statement-form></app-chatbot-statement-form>
+     </div> -->
+    <!-- Bot Typing Indicator -->
+    <div *ngIf="isTyping" class="typing-indicator">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- "Need Help?" Button (Only Visible Until Clicked) -->
+    <div *ngIf="helpButtonVisible" class="chat-help">
+      <button class="chat-button help-button" (click)="showHelpButtons()">Need Help?</button>
+    </div>
+
+    <!-- Quick Reply Buttons -->
+    <div *ngIf="showButtons" class="chat-buttons">
+      <button *ngFor="let btn of buttons" class="chat-button" (click)="sendQuickReply(btn)">
+        {{ btn }}
+      </button>
+    </div>
+
+    <!-- Bot Buttons from Payload -->
+    <div *ngIf="botButtons.length > 0" class="bot-buttons">
+      <button *ngFor="let botBtn of botButtons" class="chat-button" (click)="sendQuickReply(botBtn)">
+        {{ botBtn }}
+      </button>
+    </div>
+  </div>
+
+  <div class="chat-input">
+    <input type="text" [(ngModel)]="userInput" (keyup.enter)="sendMessage()" placeholder="Write a message...">
+  </div>
+</div>

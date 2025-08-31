@@ -1,0 +1,18 @@
+<form [formGroup]="marginForm" class="statement-form">
+    <label>Account Number:<span class="red-error">*</span></label>
+    <select formControlName="account" required>
+      <option *ngFor="let account of this.accountList" [value]="account.account_number">{{ account.account_number }}</option>
+    </select>
+    <div class="red-error" *ngIf="marginForm.get('account')?.invalid && marginForm.get('account')?.touched">
+      Account Number is required.
+    </div>
+  
+  
+    <label>Currency<span class="red-error">*</span></label>
+    <select formControlName="currency" required>
+      <option *ngFor="let currency of currencies" [value]="currency">{{ currency }}</option>
+    </select>
+  
+    <button type="button" [disabled]="marginForm.invalid" (click)="submitMarginForm()">Submit</button>
+
+  </form>
